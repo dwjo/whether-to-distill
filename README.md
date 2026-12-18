@@ -1,15 +1,7 @@
-# Whether to Distill Across Modalities: An Exact Gain Identity and a Decision Rule
+# [ICLR 2027] Whether to Distill Across Modalities: An Exact Gain Identity and a Decision Rule
 
-Official code for the ICLR 2027 paper.
+Official code for our ICLR 2027 paper ([OpenReview](https://openreview.net/forum?id=mcMpjopr1h)).
 
-A student trained on `(1 - λ)·y + λ·t`, a mix of its labels `y` and a cross-modal teacher's outputs `t`, gains
-
-```
-G(λ) = 2λA − λ²D,
-A = T(σ_y² − σ_yt) + β,    D = T(σ_y² − 2σ_yt + σ_t²) + δ.
-```
-
-Our rule estimates `A` and `D` from the student's own labeled samples and unlabeled cross-modal pairs. It returns `λ = 0` (do not distill) when `Â ≤ 0` or `D̂ ≤ 0`. Otherwise, it returns `[Â/D̂]_[0,1]` shrunk by a jackknife factor. It needs no extra labels and trains the student once.
 
 ## Repository structure
 
